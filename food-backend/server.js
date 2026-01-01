@@ -19,8 +19,17 @@ const db = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0
 });
+db.getConnection((err, connection) => {
+  if (err) {
+    console.error('MySQL Pool Connection Failed:', err);
+    process.exit(1);
+  }
+  console.log('MySQL Pool Ready');
+  connection.release();
+});
 
-console.log('MySQL Pool Created');
+
+
 
 
 // Multer storage
