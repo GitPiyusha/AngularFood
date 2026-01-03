@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🌈 THEME */
+:root {
+  --primary: #e63946;
+  --secondary: #ffb703;
+  --bg: #fff8f0;
+  --dark: #2b2b2b;
+}
+
+/* 🌸 BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #fff1eb, #ffe8d6);
+  padding: 40px 20px;
+}
+
+/* 🍴 TITLE */
+.title {
+  text-align: center;
+  font-size: 3rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--primary);
+  margin: 20px 0 18px;
+  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* 🔍 SEARCH */
+.search-box {
+  max-width: 420px;
+  margin: 20px auto 40px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 22px;
+  border-radius: 40px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* 🟢 FILTER */
+mat-button-toggle-group {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+  background: white;
+  border-radius: 40px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+mat-button-toggle {
+  padding: 8px 18px;
+  font-weight: 600;
+}
+
+/* 🧱 GRID */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* 🍔 CARD */
+.food-card {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+.food-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  border-color: red;
+
+}
+
+
+/* 🖼 IMAGE */
+.image-wrapper {
+  height: 200px;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.08);
+}
+
+/* 📦 CONTENT */
+.card-body {
+  padding: 18px;
+  text-align: center;
+}
+
+.card-body h3 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--primary);
+
+}
+
+.card-body p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-top: 6px;
+}
+
+/* 🟢 🔴 DOT */
+.food-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+
+.veg-dot {
+  background: #2ecc71;
+}
+
+.nonveg-dot {
+  background: #e63946;
+}
+
+/* 🗑 DELETE */
+.card-body button {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #ff4d4d, #d62828);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-body button:hover {
+  transform: scale(1.1);
+}
+
+/* 🍽 FOOD FILTER (COMPACT) */
+.food-filter {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 35px;
+}
+
+/* 🟡 CHIP BUTTON */
+.filter-chip {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #ddd;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* ✨ HOVER */
+.filter-chip:hover {
+  transform: translateY(-2px);
+}
+
+/* ✅ ACTIVE */
+.filter-chip.active {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  color: #000;
+  border-color: transparent;
+}
+
+/* 🟢 VEG */
+.filter-chip.veg.active {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+}
+
+/* 🔴 NON-VEG */
+.filter-chip.nonveg.active {
+  background: linear-gradient(135deg, #ff4d4d, #d62828);
+  color: #fff;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.veg {
+  background-color: green;
+}
+
+.dot.non-veg {
+  background-color: red;
+}
+
+
+/* 🔔 TOAST */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2b2b2b;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 30px;
+  animation: fadeInOut 2.5s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, 20px); }
+  20% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 20px); }
+}

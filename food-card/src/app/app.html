@@ -1,0 +1,48 @@
+<h1 class="title">🍴 Popular Foods</h1>
+
+<!-- Search -->
+<!-- Search -->
+<div class="search-box">
+  <label for="searchFood" class="sr-only"></label>
+  <input
+    type="text"
+    id="searchFood"
+    name="searchFood"
+    placeholder="Search food..."
+    [(ngModel)]="searchText"
+    autocomplete="off"
+  />
+</div>
+
+
+<!-- Add Food -->
+<app-add-cards (foodAdded)="loadFoods()"></app-add-cards>
+
+<!-- Cards -->
+<div class="card-container">
+
+  <div class="food-card" *ngFor="let food of filteredFoods">
+
+    <div class="image-wrapper">
+     <img
+  [src]="'http://localhost:3000/uploads/' + food.image"
+  [alt]="food.name"
+/>
+
+    </div>
+
+    <div class="card-body">
+      <div class="card-header">
+        <span class="dot" [ngClass]="food.type"></span>
+        <h3>{{ food.name }}</h3>
+      </div>
+
+      <p>{{ food.description }}</p>
+
+      <button (click)="deleteFood(food.id)">
+        Delete
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<!-- Add Food Button -->
+<button class="add-btn" (click)="showAddForm = true">
+  Add Food
+</button>
+
+<!-- Modal -->
+<div class="modal" *ngIf="showAddForm">
+  <form (ngSubmit)="addFood()">
+
+    <!-- Food Name -->
+    <input
+      type="text"
+      placeholder="Food name"
+      [(ngModel)]="newFood.name"
+      name="name"
+      required
+    />
+
+    <!-- Description -->
+    <textarea
+      placeholder="Description"
+      [(ngModel)]="newFood.desc"
+      name="desc"
+      required
+    ></textarea>
+
+    <!-- Image -->
+    <input
+      type="file"
+      (change)="onFileSelected($event)"
+      name="image"
+      required
+    />
+
+    <!-- Veg / Non-Veg -->
+    <div class="type">
+      <label>
+        <input
+          type="radio"
+          [(ngModel)]="newFood.type"
+          name="type"
+          value="veg"
+          required
+        />
+        Veg
+      </label>
+
+      <label>
+        <input
+          type="radio"
+          [(ngModel)]="newFood.type"
+          name="type"
+          value="non-veg"
+        />
+        Non-Veg
+      </label>
+    </div>
+
+    <button type="submit">Add Food</button>
+
+    <button type="button" (click)="showAddForm = false">
+      Cancel
+    </button>
+
+  </form>
+</div>
